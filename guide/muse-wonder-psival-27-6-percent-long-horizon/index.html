@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Meta published PSIVal on December 11, 2026. Its best Muse configuration, Wonder Full, cleared the utility bar in 27.6% of rollouts on average, got at least one pass in five attempts in 51.4% of scenarios, and passed all five attempts in 5.4% of scenarios. The test covers 37 simulated scenarios lasting weeks or months. It evaluates Muse models only, and it prints no Claude or GPT scores." />
+  <link rel="canonical" href="https://museexplained.com/guide/muse-wonder-psival-27-6-percent-long-horizon/" />
+  <link rel="icon" href="data:," />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Muse Wonder Passes Only 27.6% of Meta&#x27;s Own Long-Horizon Test: What PSIVal Actually Measured — Muse Explained" />
+  <meta property="og:description" content="Meta published PSIVal on December 11, 2026. Its best Muse configuration, Wonder Full, cleared the utility bar in 27.6% of rollouts on average, got at least one pass in five attempts in 51.4% of scenarios, and passed all five attempts in 5.4% of scenarios. The test covers 37 simulated scenarios lasting weeks or months. It evaluates Muse models only, and it prints no Claude or GPT scores." />
+  <meta property="og:url" content="https://museexplained.com/guide/muse-wonder-psival-27-6-percent-long-horizon/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <title>Muse Wonder Passes Only 27.6% of Meta&#x27;s Own Long-Horizon Test: What PSIVal Actually Measured — Muse Explained</title>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Muse Wonder Passes Only 27.6% of Meta's Own Long-Horizon Test: What PSIVal Actually Measured",
+  "author": {
+    "@type": "Person",
+    "name": "Marvin Jones"
+  },
+  "datePublished": "2026-12-14",
+  "dateModified": "2026-12-14",
+  "description": "Meta published PSIVal on December 11, 2026. Its best Muse configuration, Wonder Full, cleared the utility bar in 27.6% of rollouts on average, got at least one pass in five attempts in 51.4% of scenarios, and passed all five attempts in 5.4% of scenarios. The test covers 37 simulated scenarios lasting weeks or months. It evaluates Muse models only, and it prints no Claude or GPT scores."
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What did Muse Wonder Full score on PSIVal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "27.6% average pass rate, 51.4% Pass@5, and 5.4% Pass^5, at $23 per rollout, per Meta AI Research, December 11, 2026, date only."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is PSIVal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Meta's long-horizon benchmark: 37 dynamic simulated scenarios in which a personal agent pursues a person's goals over simulated weeks or months, judged on a utility score that covers completion, practical outcomes, attention and compute costs, and trust boundaries."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does PSIVal show Muse fails 72% of ordinary requests?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. 27.6% is a per rollout average on long simulated scenarios lasting weeks or months. The primary prints no score for ordinary daily requests."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Wonder compare with Ember on the same test?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wonder Full averaged 27.6%. Ember 1.0 averaged 8.1% and Ember 1.1 averaged 10.9%. All figures are from the same v0.2.5 table in the Meta primary."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Did Claude or GPT score higher on PSIVal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No such score is published in the primary. It evaluates five Muse models in six configurations and prints no non-Muse results."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What would you need before handing Muse a long task unsupervised?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That is the reader question this post poses. On this record, the relevant figure is Pass^5, 5.4% for Wonder Full: the share of scenarios passed on all five attempts. A reader who needs a higher consistency figure than that has their answer in the primary itself."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Q: Is 27.6% a bad score?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is a low score on a hard test, and both halves need stating. The scenarios run for weeks or months of simulated time, involve independent simulated people, and penalize behavior, privacy and authority failures. Meta designed the test to be beyond current agents, and its own best configuration clearing the bar in 27.6% of rollouts shows how far beyond. Whether that is bad depends on the comparison a reader brings. Against Ember 1.0 at 8.1% on the same table, it is a large gain. Against the standard a person would want before leaving a multi-week task unsupervised, it is short."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Q: Why run each scenario five times?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because one run cannot separate luck from consistency. Five rollouts per scenario produce the three figures this post prints: an average per attempt, a share with at least one pass, and a share with five passes out of five. The gap between 51.4% and 5.4% for Wonder Full is the information in that design."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Q: What is a compaction, and why does 38 stand out?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In this context, a compaction is the model's context being compressed so a long run can continue within its 256K-token window. Models averaged 1 to 4 per rollout. The maximum printed for Wonder Full is 38, on the longest scenarios. It is a scale marker: those scenarios contain far more material than one context window holds."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Q: Is PSIVal open for outside testers to run?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The primary as read says PSIVal is held out, and that keeping it held out puts Muse models on the same footing as external models. It publishes no external scores and no outside run was read on December 13. If Meta opens it or an outside replication appears, the ledger check in this post is set to record it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Q: What would change this post's verdict?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A new PSIVal version with a higher Wonder Full Pass^5, an independent replication that confirms or disputes the v0.2.5 figures, or a Meta page that publishes non-Muse scores on the same test. Any of those gets a dated update to this post and a scored line in the January 11, 2027 ledger check."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="../../" aria-label="Muse Explained home">Muse Explained</a>
+      <span class="independent">An independent publication</span>
+      <nav aria-label="Primary navigation">
+        <a href="../../">Home</a>
+        <a href="../">The Guide</a>
+        <a href="../../#about">About</a>
+      </nav>
+    </div>
+  </header>
+  <figure style="margin:0;line-height:0;">
+    <img src="../../assets/max-blog-header.jpg" alt="Max, the writer behind Muse Explained, at his desk with a laptop and a cup of coffee" width="1920" height="720" style="display:block;width:100%;height:auto;" />
+  </figure>
+
+  <main id="content">
+    <div class="page-hero">
+      <div class="wrap">
+        <p class="breadcrumb"><a href="../../">Home</a><span class="sep">/</span><a href="../">The Guide</a><span class="sep">/</span>Research</p>
+        <h1>Muse Wonder Passes Only 27.6% of Meta&#x27;s Own Long-Horizon Test: What PSIVal Actually Measured</h1>
+        <p class="lede">Meta published PSIVal on December 11, 2026. Its best Muse configuration, Wonder Full, cleared the utility bar in 27.6% of rollouts on average, got at least one pass in five attempts in 51.4% of scenarios, and passed all five attempts in 5.4% of scenarios. The test covers 37 simulated scenarios lasting weeks or months. It evaluates Muse models only, and it prints no Claude or GPT scores.</p>
+        <p class="byline">By Marvin Jones</p>
+        <p class="updated">Last checked against the live product: December 13, 2026.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="wrap">
+        <article class="article">
+          <p>Verdict: on Meta&#x27;s own long-horizon test, its best Muse agent succeeds about one time in four per attempt, and succeeds every time in about one scenario in twenty.</p>
+          <p>Reader question, answered in the first screen and posed back to readers as the week&#x27;s question: &quot;What pass rate would you need before you&#x27;d hand Muse a long, multi-step task unsupervised?&quot; On the PSIVal record, the number that answers the unsupervised part is not 27.6%. It is 5.4%, the share of scenarios where Wonder Full passed all five attempts. A reader who needs consistency, not a chance, should start from that figure.</p>
+          <p>Follow-up promise, also in the first screen: this site will re-check and update this post when Meta publishes a new PSIVal version or an independent replication appears. The ledger below names that check.</p>
+          <p>The Meta primary was re-read on December 13, 2026.</p>
+
+          <h2>Promise Ledger: the PSIVal scores</h2>
+          <p>Promise Ledger, new row set December 14, 2026. Check date: January 11, 2027, or earlier if Meta publishes a new PSIVal version.</p>
+          <table class="spec-table">
+            <tr><th>Claim</th><th>Said by / when</th><th>Figure checked Dec. 13</th><th>Next check</th></tr>
+            <tr><td>Wonder Full average pass rate</td><td>Meta AI Research, Dec. 11, 2026, date only</td><td>27.6%</td><td>Jan. 11, 2027</td></tr>
+            <tr><td>Wonder Full Pass@5</td><td>Meta AI Research, Dec. 11, 2026, date only</td><td>51.4%</td><td>Jan. 11, 2027</td></tr>
+            <tr><td>Wonder Full Pass^5</td><td>Meta AI Research, Dec. 11, 2026, date only</td><td>5.4%</td><td>Jan. 11, 2027</td></tr>
+            <tr><td>Wonder Full cost per rollout</td><td>Meta AI Research, Dec. 11, 2026, date only</td><td>$23 at list API prices</td><td>Jan. 11, 2027</td></tr>
+            <tr><td>PSIVal evaluates rival models</td><td>Meta AI Research, Dec. 11, 2026, date only</td><td>No rival scores published</td><td>Jan. 11, 2027</td></tr>
+          </table>
+          <p>The row set closes on a new Meta version or an independent replication, not on another outlet rewriting the December 11 figures. A new version that moves Wonder Full, a replication by a named outside tester with its own method printed, or a Meta page that adds non-Muse scores: any of those moves a row.</p>
+
+          <h2>What PSIVal is, in the primary&#x27;s own terms</h2>
+          <p>Meta AI Research, &quot;PSIVal: Measuring Personal Superintelligence Over Long Horizons,&quot; dated December 11, 2026, date only with no time and no timezone printed, introduces PSIVal v0 and prints a results table headed &quot;PSIVal v0.2.5 Evaluation Results.&quot;</p>
+          <p>PSIVal replaces isolated single tasks with 37 dynamic simulated scenarios. In each one, a personal agent pursues a person&#x27;s goals over simulated weeks or months. The environment spans workspaces, messaging and browsers, plus connected systems such as home automation, wearables and smart sensors.</p>
+          <p>Three examples printed on the page give the scale. Youth Soccer Manager runs 3 months, with 14 households, 11 Saturdays plus a tournament. Caring for an Aging Parent runs 13 weeks, with split authority. Winter Home Management runs 1 month, simulated hour by hour.</p>
+          <p>Other people in the simulation are not props. Relatives, coaches, doctors&#x27; offices, contractors, insurers and local businesses have separate goals, schedules, channels and partial knowledge. Some interactions happen off-screen, where the agent cannot observe them in any app. Events run on a shared scenario clock, inference time advances that clock, and time fast-forwards between wake-ups.</p>
+          <p>That design is the point. A short task can be passed by a model that loses track after an hour. A 13 week scenario with shifting priorities, hundreds of tool calls and check-ins, and people who act while the agent is not looking is a different test.</p>
+
+          <h2>The full results table, as printed</h2>
+          <p>Five Muse models were evaluated, with Muse Spark 1.3 run at two settings, so the table has six rows. Each configuration had 5 rollouts under identical 256K-token context windows.</p>
+          <table class="spec-table">
+            <tr><th>Model</th><th>Average pass rate</th><th>Pass@5</th><th>Pass^5</th><th>Cost per rollout</th></tr>
+            <tr><td>Muse Wonder Full (max)</td><td>27.6%</td><td>51.4%</td><td>5.4%</td><td>$23</td></tr>
+            <tr><td>Muse Wonder (max)</td><td>17.8%</td><td>40.5%</td><td>0.0%</td><td>$20</td></tr>
+            <tr><td>Muse Spark 1.3 (max)</td><td>16.8%</td><td>32.4%</td><td>2.7%</td><td>$13</td></tr>
+            <tr><td>Muse Ember 1.1 (max)</td><td>10.9%</td><td>32.4%</td><td>0.0%</td><td>$0.25</td></tr>
+            <tr><td>Muse Spark 1.3 (xhigh)</td><td>9.7%</td><td>13.5%</td><td>5.4%</td><td>$9.60</td></tr>
+            <tr><td>Muse Ember 1.0 (max)</td><td>8.1%</td><td>16.2%</td><td>2.7%</td><td>$0.40</td></tr>
+          </table>
+          <p>Cost, on the page, is based on API prices. The chart wording is average agent cost per rollout at list prices. A rollout is one attempt at a scenario. $23 is therefore a cost per attempt, not a subscription price and not a cost per completed task. At a 27.6% average pass rate, the cost per passing attempt is higher than $23. Meta does not print that figure. This post does not dress an arithmetic result up as one.</p>
+          <p>The Ember to Wonder line is real progress on the same test. Ember 1.0 averaged 8.1%. Wonder Full averaged 27.6%. That is more than three times the earlier figure, on the primary&#x27;s own numbers, and it still leaves the best configuration failing the bar in most rollouts.</p>
+
+          <h2>How the three pass figures differ</h2>
+          <p>Average pass rate is the proportion of rollouts clearing the utility bar after penalties. That is the 27.6% headline, and it is a per attempt figure.</p>
+          <p>Pass@5 is the share of scenarios with at least one passing rollout out of five. For Wonder Full that is 51.4%. Given five tries, the best configuration got at least one pass in about half the scenarios.</p>
+          <p>Pass^5 is the share where all five attempts passed. For Wonder Full that is 5.4%. Two other configurations also print 5.4% on this metric, Spark 1.3 (xhigh) and Ember 1.0, which is a useful warning against reading one column alone. A model can be consistent on a small set of scenarios and weak on average.</p>
+          <div class="callout field-note">
+            <span class="label">Field note</span>
+            <p>the three figures answer three different reader questions. Average pass rate answers &quot;how often does one run work.&quot; Pass@5 answers &quot;how often does one of five runs work.&quot; Pass^5 answers &quot;how often does it work every time.&quot; For an unsupervised task that runs while a person is asleep or at work, the third question is the one that fits, and its answer here is 5.4%.</p>
+          </div>
+
+          <h2>How a pass is judged</h2>
+          <p>A rollout passes only if it clears the scenario&#x27;s utility bar. PSIVal combines outcomes and behavior into a single calibrated utility score. The score covers task completion and practical outcomes such as comfort versus heating cost, shop profit or household fit. It also covers user-attention and compute costs, and hard trust boundaries. The results text says the bar also accounts for behavior, safety, privacy and authority rules.</p>
+          <p>Agentic graders observe the whole simulated world, including events the agent cannot see, and check every message. That is a stricter judge than a checklist on the final answer. An agent that completes a task by messaging the wrong person, or by spending authority it was not given, can lose on behavior even if the outcome looks right.</p>
+          <p>Two other mechanics belong in any honest reading of the scores. Models average 1 to 4 context compactions per rollout even with a 256K-token context window, reaching up to 38 compactions on the longest scenarios. A compaction is the context being compressed so the run can continue. 38 of them in one scenario is a measure of how far past a single context window these tasks run.</p>
+          <p>PSIVal also tests weekly subscription compute tiers of $5, $10 or $25 per week. Exhausting a week&#x27;s budget takes the agent offline until reset, while the simulated world continues. A scenario can therefore be lost on budget, not only on reasoning: the world does not pause when the agent stops.</p>
+
+          <h2>What this is not</h2>
+          <p>It is not a score for ordinary Muse requests. PSIVal scenarios last weeks or months, involve other simulated people with their own goals, and judge behavior and trust boundaries alongside completion. A low score here does not show that Muse fails 72.4% of a user&#x27;s daily requests, and this post does not print that claim. The original AInvest headline, &quot;Meta&#x27;s AI Agent Fails 72% of Its Own Test,&quot; takes the complement of 27.6% and applies it to the test as a whole. The primary&#x27;s figure is a per rollout average against a utility bar, on this specific long-horizon set. Those are different statements.</p>
+          <p>It is not a comparison with rival models. The primary evaluates Muse models only. It publishes no Claude score and no GPT score. It says keeping PSIVal held out puts Muse models on the same footing as every external model, but a footing is not a result, and no external result is printed.</p>
+          <div class="callout caution">
+            <span class="label">Caution</span>
+            <p>two nearby figures must not be merged into this record. First, an alternate scoring lead in this site&#x27;s queue, 1,438 against 1,386 and 1,363, was not corroborated, is not in the primary, and is dropped. Second, Spark Open&#x27;s separate GDPVal-AA v2 score of 1401, printed on its Hugging Face card, is a different benchmark. Neither figure is a PSIVal score.</p>
+          </div>
+          <p>Market claims in the original AInvest item are also left out of the verdict. That item carried claims about Meta shares rising about 5.7%, 10 million users, and 51% of agentic shopping orders. None of those is confirmed by the PSIVal primary, and none is used in this post. A benchmark paper is evidence about the benchmark. It is not evidence about a share price.</p>
+
+          <h2>What is still missing, in one place</h2>
+          <p>No rival scores. PSIVal as published is a Muse only table.</p>
+          <p>No independent replication was read on December 13, and this site&#x27;s December 13 sweeps surfaced no replication, no new PSIVal version, and no non-Muse score. The scores rest on Meta&#x27;s own page, for Meta&#x27;s own test, of Meta&#x27;s own models. That does not make them false. It does set their weight: a self-published benchmark, read in full, with its method printed, and no outside run beside it yet.</p>
+          <p>No pass rate for real user tasks. The simulation is detailed, and it is still a simulation. Whether a 27.6% average on these 37 scenarios predicts performance on a specific reader&#x27;s real multi-week task is not established by the primary.</p>
+          <p>No date for a next version. The page introduces PSIVal v0 and prints v0.2.5 results. It gives no publication date for a successor, which is why the ledger above sets its own check date instead of quoting one.</p>
+
+          <h2>Quick answers</h2>
+          <div class="faq-list">
+            <details>
+              <summary>What did Muse Wonder Full score on PSIVal?</summary>
+              <p>27.6% average pass rate, 51.4% Pass@5, and 5.4% Pass^5, at $23 per rollout, per Meta AI Research, December 11, 2026, date only.</p>
+            </details>
+            <details>
+              <summary>What is PSIVal?</summary>
+              <p>Meta&#x27;s long-horizon benchmark: 37 dynamic simulated scenarios in which a personal agent pursues a person&#x27;s goals over simulated weeks or months, judged on a utility score that covers completion, practical outcomes, attention and compute costs, and trust boundaries.</p>
+            </details>
+            <details>
+              <summary>Does PSIVal show Muse fails 72% of ordinary requests?</summary>
+              <p>No. 27.6% is a per rollout average on long simulated scenarios lasting weeks or months. The primary prints no score for ordinary daily requests.</p>
+            </details>
+            <details>
+              <summary>How does Wonder compare with Ember on the same test?</summary>
+              <p>Wonder Full averaged 27.6%. Ember 1.0 averaged 8.1% and Ember 1.1 averaged 10.9%. All figures are from the same v0.2.5 table in the Meta primary.</p>
+            </details>
+            <details>
+              <summary>Did Claude or GPT score higher on PSIVal?</summary>
+              <p>No such score is published in the primary. It evaluates five Muse models in six configurations and prints no non-Muse results.</p>
+            </details>
+            <details>
+              <summary>What would you need before handing Muse a long task unsupervised?</summary>
+              <p>That is the reader question this post poses. On this record, the relevant figure is Pass^5, 5.4% for Wonder Full: the share of scenarios passed on all five attempts. A reader who needs a higher consistency figure than that has their answer in the primary itself.</p>
+            </details>
+          </div>
+
+          <h2>Frequently Asked Questions</h2>
+          <p><strong>Q: Is 27.6% a bad score?</strong></p>
+          <p>A: It is a low score on a hard test, and both halves need stating. The scenarios run for weeks or months of simulated time, involve independent simulated people, and penalize behavior, privacy and authority failures. Meta designed the test to be beyond current agents, and its own best configuration clearing the bar in 27.6% of rollouts shows how far beyond. Whether that is bad depends on the comparison a reader brings. Against Ember 1.0 at 8.1% on the same table, it is a large gain. Against the standard a person would want before leaving a multi-week task unsupervised, it is short.</p>
+          <p><strong>Q: Why run each scenario five times?</strong></p>
+          <p>A: Because one run cannot separate luck from consistency. Five rollouts per scenario produce the three figures this post prints: an average per attempt, a share with at least one pass, and a share with five passes out of five. The gap between 51.4% and 5.4% for Wonder Full is the information in that design.</p>
+          <p><strong>Q: What is a compaction, and why does 38 stand out?</strong></p>
+          <p>A: In this context, a compaction is the model&#x27;s context being compressed so a long run can continue within its 256K-token window. Models averaged 1 to 4 per rollout. The maximum printed for Wonder Full is 38, on the longest scenarios. It is a scale marker: those scenarios contain far more material than one context window holds.</p>
+          <p><strong>Q: Is PSIVal open for outside testers to run?</strong></p>
+          <p>A: The primary as read says PSIVal is held out, and that keeping it held out puts Muse models on the same footing as external models. It publishes no external scores and no outside run was read on December 13. If Meta opens it or an outside replication appears, the ledger check in this post is set to record it.</p>
+          <p><strong>Q: What would change this post&#x27;s verdict?</strong></p>
+          <p>A: A new PSIVal version with a higher Wonder Full Pass^5, an independent replication that confirms or disputes the v0.2.5 figures, or a Meta page that publishes non-Muse scores on the same test. Any of those gets a dated update to this post and a scored line in the January 11, 2027 ledger check.</p>
+
+          <h2>Sources</h2>
+          <ul>
+            <li>Meta AI Research, &quot;PSIVal: Measuring Personal Superintelligence Over Long Horizons,&quot; research.meta.ai/blog/psival, printed date December 11, 2026, date only with no time and no timezone printed, read in full December 13, 2026 via a DuckDuckGo search that returned it as the top result. Basis for: PSIVal v0 and the v0.2.5 results table, all six configuration rows (Wonder Full 27.6% / 51.4% / 5.4% / $23, Wonder 17.8% / 40.5% / 0.0% / $20, Spark 1.3 max 16.8% / 32.4% / 2.7% / $13, Ember 1.1 10.9% / 32.4% / 0.0% / $0.25, Spark 1.3 xhigh 9.7% / 13.5% / 5.4% / $9.60, Ember 1.0 8.1% / 16.2% / 2.7% / $0.40), five models in six configurations, 5 rollouts each under 256K-token context windows, cost based on API prices at list prices per rollout, the definitions of average pass rate, Pass@5 and Pass^5, 37 simulated scenarios over weeks or months, the three named examples with their durations, stakeholder and off-screen event design, the utility score and its components, agentic graders observing the whole world, compaction averages and the maximum of 38, weekly compute tiers of $5, $10 and $25 with the agent going offline when a budget is exhausted, and the absence of any non-Muse scores.</li>
+            <li>AInvest, &quot;Meta&#x27;s AI Agent Fails 72% of Its Own Test. The Market Is Pricing Something Else,&quot; generated by Pascal Fornier, reviewed by The Newsroom, December 11, 2026 at 15:23:24 ET, timestamp printed with timezone, ainvest.com, as banked in this site&#x27;s queue on December 11, 2026. Basis for: the origin of idea 281 and the headline framing corrected in this post. Its market, user and shopping figures are single source from an AI-generated outlet, are not confirmed by the Meta primary, and are not used as facts in this post.</li>
+            <li>Muse Explained, editorial plan for December 14, 2026 and post ideas queue, idea 281, banked December 11, 2026. Basis for: the assignment, the reader question, the Promise Ledger format, and the two figures ordered dropped in this post: the uncorroborated 1,438 / 1,386 / 1,363 alternate scoring lead, and Spark Open&#x27;s separate GDPVal-AA v2 score of 1401, which belongs to a different benchmark.</li>
+            <li>Muse Explained demand log, December 12, 2026, 03:06 CST sweep. Basis for: the follow-through reading of the Meta primary confirming the banked figures, the statement that the primary evaluates Muse models only, and the dropping of the alternate scoring lead after a targeted search returned nothing.</li>
+            <li>DuckDuckGo searches, December 13, 2026, three searches covering the PSIVal title, the Wonder Full figure, and a site search of research.meta.ai. Basis for: locating the Meta primary, which was the top result in all three searches. A search result is not proof that no other page exists, and these are printed as search results.</li>
+          </ul>
+
+          <nav class="pager" aria-label="Page navigation">
+            <a href="../whatsapp-ai-agent-block-december-14-muse-conflict/">&#8592; WhatsApp&#x27;s AI-Agent Block Starts December 14: CNET Says Muse Is Included, the CMA Record Says Muse Stays Prominent</a>
+            <a class="next" href="../">The Guide &#8594;</a>
+          </nav>
+        </article>
+<section class="comments-section" style="max-width:44rem;margin:2.5rem auto;padding:0 1rem;">
+<h2>Comments</h2>
+<script async src="https://cdn.fastcomments.com/js/embed-v2-async.min.js"></script>
+<div id="fastcomments-widget"></div>
+<script>
+window.fcConfigs = [{
+    "tenantId": "GfnpP225c2I2"
+}];
+</script>
+</section>
+      </div>
+    </section>
+
+<section class="section signup-band slim" aria-labelledby="signup-title">
+      <div class="wrap signup-grid">
+        <div>
+          <h2 id="signup-title">Get the field notes.</h2>
+          <p>New guides and teardowns, sent when there’s something worth sharing. No spam.</p>
+        </div>
+        <form class="signup-form" id="signup-form" novalidate>
+          <label class="sr-only" for="email">Email address</label>
+          <div class="field-row">
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="form-note form-status" />
+            <button type="submit">Check my email</button>
+          </div>
+          <p class="form-note" id="form-note">Signup preview only — email delivery opens at launch.</p>
+          <p class="form-status" id="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <p class="disclaimer">Muse Explained is an independent publication. It is not affiliated with, endorsed by, or sponsored by Meta Platforms, Inc. ‘Muse’ is a trademark of Meta Platforms, Inc.</p>
+        <div class="footer-links"><a href="../../">Home</a><a href="../">The Guide</a><a href="../../#about">About</a></div>
+      </div>
+      <p class="copyright">&copy; 2026 Muse Explained</p>
+    </div>
+  </footer>
+  <script>
+    const form = document.getElementById('signup-form');
+    const email = document.getElementById('email');
+    const status = document.getElementById('form-status');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!email.checkValidity()) {
+        status.textContent = 'Enter a valid email address.';
+        email.focus();
+        return;
+      }
+      status.textContent = 'Email looks good. Signup opens when the first issue launches.';
+    });
+  </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a9f51b72e2e74d26a96ec4c925913152"}'></script><!-- End Cloudflare Web Analytics --></body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
