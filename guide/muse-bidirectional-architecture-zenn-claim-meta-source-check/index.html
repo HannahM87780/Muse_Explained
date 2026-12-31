@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="A Zenn article published December 29, 2026 describes bidirectional communication with Meta Muse over one outbound WebSocket, built on Meta&#x27;s public Gadget SDK. Five DuckDuckGo site searches on December 30, 2026 found no Meta primary or developer page that calls Muse, or any named Muse model, bidirectional." />
+  <link rel="canonical" href="https://museexplained.com/guide/muse-bidirectional-architecture-zenn-claim-meta-source-check/" />
+  <link rel="icon" href="data:," />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Muse&#x27;s &quot;Bidirectional Architecture&quot;: What the Zenn Article Claims, and Whether Meta Describes Muse That Way — Muse Explained" />
+  <meta property="og:description" content="A Zenn article published December 29, 2026 describes bidirectional communication with Meta Muse over one outbound WebSocket, built on Meta&#x27;s public Gadget SDK. Five DuckDuckGo site searches on December 30, 2026 found no Meta primary or developer page that calls Muse, or any named Muse model, bidirectional." />
+  <meta property="og:url" content="https://museexplained.com/guide/muse-bidirectional-architecture-zenn-claim-meta-source-check/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <title>Muse&#x27;s &quot;Bidirectional Architecture&quot;: What the Zenn Article Claims, and Whether Meta Describes Muse That Way — Muse Explained</title>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Muse's \"Bidirectional Architecture\": What the Zenn Article Claims, and Whether Meta Describes Muse That Way",
+  "author": {
+    "@type": "Person",
+    "name": "Marvin Jones"
+  },
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "description": "A Zenn article published December 29, 2026 describes bidirectional communication with Meta Muse over one outbound WebSocket, built on Meta's public Gadget SDK. Five DuckDuckGo site searches on December 30, 2026 found no Meta primary or developer page that calls Muse, or any named Muse model, bidirectional."
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does the Zenn article claim?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That an external server can hold an asynchronous, two way chat with the Muse personal agent over one outbound WebSocket, using Meta's public Gadget SDK, with sending separated from a constant subscription for incoming messages. The design, the Go reimplementation, and the measurements in the article are the author's, Atsushi Nakamura, published on Zenn on December 29, 2026."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Meta call Muse bidirectional?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not on any page found on December 30, 2026. Five DuckDuckGo site searches returned no Meta primary or developer page using the term for Muse or a named Muse model, and the dev.meta.ai Muse Spark page read firsthand contains no occurrence of the word."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this about a Muse model?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The article is about the Muse personal agent and an external device protocol for reaching it. It distinguishes that agent from the base model in the Meta Model API, and it describes Muse Spark only in passing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the architecture Meta's or the author's?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both, in different parts. The Gadget SDK and the endpoint named in the article are Meta's public protocol surface. The one WebSocket design, the pairing and token handling arrangement, and the partial Go reimplementation are the author's build on top of it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was the article's exact timestamp confirmed on the page?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The sweep record for December 28, 2026 carries 2026-12-29T07:29:44.766+09:00, which converts to 16:29 CST on December 28. The article page as read on December 30 shows the date 2026/12/29 only, with no time or timezone visible."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Q: Does bidirectional mean Muse reads messages in both directions at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the article's use, it means communication flows both ways between an external server and a user's Muse: the server can send, and it can also receive on a constant subscription, instead of only polling for replies. It is a statement about a connection, not about how a model processes text."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Q: Can any developer do what the article describes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The article's route starts from a public SDK, github.com/meta/muse-gadget-sdk, and a pairing flow for registering a device. Whether a given developer's account, region, or Muse setup can complete that pairing is not stated in the article or in any Meta page opened on December 30, 2026, and this post leaves it open."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Q: Did Meta announce this?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No announcement was found. The sources in hand are a third party developer article dated December 29, 2026 and the public SDK it links. No Meta post, press page, or documentation page found on December 30 presents the design, or the word bidirectional, as a Meta announcement."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Q: Why not treat the SDK as Meta confirming the claim?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because the SDK confirms a narrower thing: a public protocol for external devices exists. The claim under check was whether Meta describes Muse in bidirectional architecture terms. A protocol existing and Meta using that description are two different facts, and only the first one is supported here."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Q: Will this change if Meta publishes an architecture page?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, and that is the point of the dated recheck. If a Meta page using the term appears before January 16, 2027, the follow-up will name the page, quote its wording, and correct this post's negative finding in the open."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="../../" aria-label="Muse Explained home">Muse Explained</a>
+      <span class="independent">An independent publication</span>
+      <nav aria-label="Primary navigation">
+        <a href="../../">Home</a>
+        <a href="../">The Guide</a>
+        <a href="../../#about">About</a>
+      </nav>
+    </div>
+  </header>
+  <figure style="margin:0;line-height:0;">
+    <img src="../../assets/max-blog-header.jpg" alt="Max, the writer behind Muse Explained, at his desk with a laptop and a cup of coffee" width="1920" height="720" style="display:block;width:100%;height:auto;" />
+  </figure>
+
+  <main id="content">
+    <div class="page-hero">
+      <div class="wrap">
+        <p class="breadcrumb"><a href="../../">Home</a><span class="sep">/</span><a href="../">The Guide</a><span class="sep">/</span>Features</p>
+        <h1>Muse&#x27;s &quot;Bidirectional Architecture&quot;: What the Zenn Article Claims, and Whether Meta Describes Muse That Way</h1>
+        <p class="lede">A Zenn article published December 29, 2026 describes bidirectional communication with Meta Muse over one outbound WebSocket, built on Meta&#x27;s public Gadget SDK. Five DuckDuckGo site searches on December 30, 2026 found no Meta primary or developer page that calls Muse, or any named Muse model, bidirectional.</p>
+        <p class="byline">By Marvin Jones</p>
+        <p class="updated">Last checked against the live product: December 30, 2026.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="wrap">
+        <article class="article">
+          <p>Verdict, in the first screen: the Zenn article is real, and it is about the Muse personal agent, not a Muse model. Its word bidirectional describes communication between an outside server and a user&#x27;s Muse, in a design the author built himself on Meta&#x27;s public Gadget SDK. It does not describe the internal architecture of a Meta model. No Meta page found on December 30 uses the word bidirectional for Muse at all. A reader who takes the headline as Meta announcing a new model architecture has the wrong story.</p>
+          <p>Next check, also in the first screen: this site will rerun the same five DuckDuckGo site searches, and reread the Zenn article, on January 16, 2027, and will report the result even if no Meta page has adopted the term by then.</p>
+
+          <h2>Promise Ledger: the bidirectional claim, added</h2>
+          <p>Promise Ledger, new row started December 30, 2026. Check date: January 16, 2027, or earlier if Meta publishes an architecture page for Muse, the Zenn article is revised, or a dated source corrects the record below.</p>
+          <table class="spec-table">
+            <tr><th>Claim</th><th>Said by / when</th><th>Checked Dec. 30</th><th>Next check</th></tr>
+            <tr><td>Muse has a bidirectional architecture</td><td>Zenn article by Atsushi Nakamura, published December 29, 2026, recorded in this site&#x27;s December 28, 2026 sweep at 16:29 CST</td><td>The article, read firsthand on Dec. 30, uses bidirectional for communication between an external server and the Muse personal agent, in the author&#x27;s own design built on the public meta/muse-gadget-sdk. No Meta page found that day uses the term for Muse</td><td>Jan. 16, 2027</td></tr>
+            <tr><td>Meta describes a Muse model as bidirectional</td><td>Implied if the Zenn headline is read as a model story</td><td>Not found. The dev.meta.ai Muse Spark page, opened Dec. 30, contains no occurrence of bidirectional, and no Meta result in the five searches used the term in its title or snippet</td><td>Jan. 16, 2027</td></tr>
+            <tr><td>The article&#x27;s printed timestamp is 2026-12-29T07:29:44.766+09:00</td><td>This site&#x27;s December 28, 2026 sweep record, at 17:06 CST</td><td>The rendered article page read on Dec. 30 shows the date 2026/12/29 only. The exact time and timezone were not visible on the page as read, so the time rests on the sweep record, not on the page</td><td>Jan. 16, 2027</td></tr>
+          </table>
+          <p>Catch-up box, for a reader arriving mid-series: three different things share the Muse name here.</p>
+          <p>The Muse personal agent is the product a user talks to. It has long term memory and a dedicated cloud virtual machine. Muse models, such as Muse Spark, are the models listed in Meta&#x27;s developer documentation. The Gadget SDK is a public protocol for connecting an external device to a user&#x27;s Muse.</p>
+          <p>The Zenn claim sits in the third of those, about the first. It is not a claim about the second. This record is also separate from idea 271 on this site, which covered Muse Ember 1.1, a coding model, and from the Muse Video 2 pricing record published December 29, 2026.</p>
+
+          <h2>What the Zenn article actually claims</h2>
+          <p>The article sits on Zenn, a Japanese publishing platform, under the handle nuits_jp. The byline names Atsushi Nakamura. Its printed title, in Japanese, translates roughly as an architecture for bidirectional communication with Meta Muse. The page carries the tags AI, Go, WebSocket, Meta, and Tech, and the text is in Japanese with English product and protocol names kept in English.</p>
+          <p>Its starting point is the Muse personal agent as the article describes it: an agent running on a dedicated cloud virtual machine, with long term memory and tools. Against that starting point, the author sets out his own problem. He wanted his own server to hold an asynchronous, two way chat with his Muse, rather than only sending requests and waiting for replies.</p>
+          <p>The design he reports has four working parts, in his account:</p>
+          <ul>
+            <li>One outbound WebSocket connection carries the link between his server and Muse, through the official external device protocol in Meta&#x27;s public Gadget SDK.</li>
+            <li>Sending is separated from a constant subscription. His server sends upstream, and Muse returns an identifier once a post is accepted.</li>
+            <li>Incoming messages arrive on a constant subscription stream, named in the article as POST /chat/subscribe, and are saved as they arrive. Missed history is filled in through GET /chat/history.</li>
+            <li>The design is stated not to be a request and reply remote procedure call pattern. Acceptance and delivery are separate events, and his code treats them that way.</li>
+          </ul>
+          <p>Setup and limits take up the rest of the piece. A server is registered as a gadget through a first time Bluetooth LE pairing flow, named Community Pairing v5 in the article. Tokens refresh roughly every three hours, with an access token lasting about four hours. Authentication files are kept separate from the conversation database. His Go reimplementation of the protocol is deliberately partial: it leaves out voice and video, wake word handling, and remote command and file operation features that the fuller SDK surface includes.</p>
+          <div class="callout field-note">
+            <span class="label">Field note</span>
+            <p>the author prints his own measurements, and they are his, not Meta&#x27;s. He reports a median of 195.2 milliseconds from the start of a post to Muse accepting it, and 10.4 milliseconds from a completion notice to the message being saved in SQLite, on his own setup. He also reports testing an alternative route, Muse Hooks combined with Tailscale, and finding input safety refusals and delays of 8.7 to 13.5 seconds in his tests. Those figures describe one author&#x27;s rig in December 2026. This post does not present them as figures any other user should expect.</p>
+          </div>
+          <p>His closing position is that Muse is unusual among personal AI agents because Meta publishes an external device protocol for two way communication as open source software. That is an opinion about the field, stated by the author. It is the only comparative claim in the article, and no source in the article tests the other agents he compares against.</p>
+
+          <h2>What sources the article cites</h2>
+          <p>The article has no bibliography section. Its evidence is presented inside the text, and it rests on two legs.</p>
+          <p>The first leg is the public SDK itself, at github.com/meta/muse-gadget-sdk, linked directly in the article and described there as Apache-2.0 licensed. The author states that his work is based on the public SDK as of December 2026. The second leg is his own implementation and his own real device measurements, reported above.</p>
+          <p>One endpoint is linked directly: api.muse.ai/fetch_vms, used in his account to obtain the assigned Muse Secure VM and a temporary token. Other systems are named as comparisons or context without a formal citation behind them: the Muse Connector Platform, Muse Hooks with Tailscale, the Meta Model API, WhatsApp and Messenger integration, and an unofficial tool named nikships/muse-cli.</p>
+          <div class="callout caution">
+            <span class="label">Caution</span>
+            <p>a public SDK proves that a protocol exists in public. It does not prove that Meta describes that protocol with the word bidirectional, and it does not prove that Meta endorses any one developer&#x27;s design built on it. The article&#x27;s architecture is the author&#x27;s architecture. The SDK is Meta&#x27;s. Keeping those two owners separate is the whole correction this post exists to make.</p>
+          </div>
+
+          <h2>What Meta&#x27;s own pages say, checked December 30</h2>
+          <p>Five DuckDuckGo searches were run on December 30, 2026, each scoped to a Meta source or a named Muse model. DuckDuckGo showed a United States, English, Past Month setting for these searches, so the results below describe that filtered set, not every page Meta has ever published.</p>
+          <ul>
+            <li>A search scoped to meta.com for Muse and bidirectional returned Meta pages about Muse and about Muse Spark. None used bidirectional in its title or snippet.</li>
+            <li>A search scoped to ai.meta.com for the same terms returned no results at all.</li>
+            <li>A search scoped to dev.meta.ai returned developer pages for Muse Spark, Muse Image, Muse Wonder, and the Meta Model API index. None used bidirectional in its title or snippet.</li>
+            <li>A search for Muse Spark with bidirectional architecture returned the Zenn article as its top result. The Meta results behind it did not use the term.</li>
+            <li>A search for docs.muse.ai with bidirectional returned no docs.muse.ai page in the set at all. The results were developer and product pages from other Meta domains, and none used the term.</li>
+          </ul>
+          <p>One Meta page was also read firsthand, because it is the page a model architecture claim would most likely live on. The Muse Spark page in the Meta Model API documentation, at dev.meta.ai/docs/muse-spark, describes Muse Spark as Meta&#x27;s model for agentic and coding work at scale. It lists model identifiers muse-spark-1.3, muse-spark-1.2, and muse-spark-1.1, a context length of 1,048,576 tokens, and Responses, Chat Completions, and Messages endpoints. A search of that page&#x27;s text for bidirectional returned no match.</p>
+          <p>That is a negative finding with a stated edge. It covers the pages these five searches returned on December 30, 2026, plus one firsthand page read. It does not cover every Meta page or help article. It does not cover any page published after the searches ran.</p>
+          <p>If Meta has used the word somewhere outside that set, this post has not found it. The January 16 recheck is the mechanism for catching it.</p>
+
+          <h2>Which Muse this claim is about</h2>
+          <p>Settled, claim by claim, on the article as read:</p>
+          <p>The subject is the Muse personal agent. The article says so in its own framing, and it draws the line itself between the personal Muse, with memory, a dedicated virtual machine, and tools, and the base model reached through the Meta Model API. Bidirectional in the article names a direction of communication, messages flowing both ways between an external server and that agent. It names no model layer, no attention pattern, and no training method.</p>
+          <p>No named Muse model is described as bidirectional in the article. Muse Spark appears in it only in passing. Nothing in the article supports moving its architecture wording onto Spark, Wonder, Ember, or any other named model, and this post moves nothing.</p>
+          <p>The name collision risk here is real and specific. A headline about Muse and architecture invites a model reading. The article underneath the headline is a developer&#x27;s build log about connecting his own server to his own Muse. Both halves of that sentence belong in any summary of it.</p>
+          <p>This post does not use the Zenn article for any other open record on this site. The December 28, 2026 sweep recorded it as technical only, not about freee or connectors, so it is not evidence for the Japan connector record, idea 321. It states no price, so it touches neither the Muse Video 2 record nor the aggregator pricing record, idea 332. It is not a launch, an outage, or a privacy story, and nothing in it updates the German warning record publishing December 30, 2026.</p>
+
+          <h2>The reader question this post leaves open</h2>
+          <p>Readers who have seen the word bidirectional used about Muse in the app, in a help page, or in Meta developer documentation: where exactly did you see it? Send the page name and the date you saw it. Answers will be checked against the page itself and reported in the January 16, 2027 follow-up. Unchecked answers will not be printed as Meta wording.</p>
+
+          <h2>Quick answers</h2>
+          <div class="faq-list">
+            <details>
+              <summary>What does the Zenn article claim?</summary>
+              <p>That an external server can hold an asynchronous, two way chat with the Muse personal agent over one outbound WebSocket, using Meta&#x27;s public Gadget SDK, with sending separated from a constant subscription for incoming messages. The design, the Go reimplementation, and the measurements in the article are the author&#x27;s, Atsushi Nakamura, published on Zenn on December 29, 2026.</p>
+            </details>
+            <details>
+              <summary>Does Meta call Muse bidirectional?</summary>
+              <p>Not on any page found on December 30, 2026. Five DuckDuckGo site searches returned no Meta primary or developer page using the term for Muse or a named Muse model, and the dev.meta.ai Muse Spark page read firsthand contains no occurrence of the word.</p>
+            </details>
+            <details>
+              <summary>Is this about a Muse model?</summary>
+              <p>No. The article is about the Muse personal agent and an external device protocol for reaching it. It distinguishes that agent from the base model in the Meta Model API, and it describes Muse Spark only in passing.</p>
+            </details>
+            <details>
+              <summary>Is the architecture Meta&#x27;s or the author&#x27;s?</summary>
+              <p>Both, in different parts. The Gadget SDK and the endpoint named in the article are Meta&#x27;s public protocol surface. The one WebSocket design, the pairing and token handling arrangement, and the partial Go reimplementation are the author&#x27;s build on top of it.</p>
+            </details>
+            <details>
+              <summary>Was the article&#x27;s exact timestamp confirmed on the page?</summary>
+              <p>No. The sweep record for December 28, 2026 carries 2026-12-29T07:29:44.766+09:00, which converts to 16:29 CST on December 28. The article page as read on December 30 shows the date 2026/12/29 only, with no time or timezone visible.</p>
+            </details>
+          </div>
+
+          <h2>Frequently Asked Questions</h2>
+          <p><strong>Q: Does bidirectional mean Muse reads messages in both directions at once?</strong></p>
+          <p>A: In the article&#x27;s use, it means communication flows both ways between an external server and a user&#x27;s Muse: the server can send, and it can also receive on a constant subscription, instead of only polling for replies. It is a statement about a connection, not about how a model processes text.</p>
+          <p><strong>Q: Can any developer do what the article describes?</strong></p>
+          <p>A: The article&#x27;s route starts from a public SDK, github.com/meta/muse-gadget-sdk, and a pairing flow for registering a device. Whether a given developer&#x27;s account, region, or Muse setup can complete that pairing is not stated in the article or in any Meta page opened on December 30, 2026, and this post leaves it open.</p>
+          <p><strong>Q: Did Meta announce this?</strong></p>
+          <p>A: No announcement was found. The sources in hand are a third party developer article dated December 29, 2026 and the public SDK it links. No Meta post, press page, or documentation page found on December 30 presents the design, or the word bidirectional, as a Meta announcement.</p>
+          <p><strong>Q: Why not treat the SDK as Meta confirming the claim?</strong></p>
+          <p>A: Because the SDK confirms a narrower thing: a public protocol for external devices exists. The claim under check was whether Meta describes Muse in bidirectional architecture terms. A protocol existing and Meta using that description are two different facts, and only the first one is supported here.</p>
+          <p><strong>Q: Will this change if Meta publishes an architecture page?</strong></p>
+          <p>A: Yes, and that is the point of the dated recheck. If a Meta page using the term appears before January 16, 2027, the follow-up will name the page, quote its wording, and correct this post&#x27;s negative finding in the open.</p>
+
+          <h2>Sources</h2>
+          <ul>
+            <li>Atsushi Nakamura (Zenn handle nuits_jp), article in Japanese on bidirectional communication architecture with Meta Muse, zenn.dev, published 2026/12/29 as shown on the page, read firsthand on December 30, 2026 at zenn.dev/nuits_jp/articles/2026-12-29-meta-muse-bidirectional-architecture. Basis for: the personal agent framing, the one outbound WebSocket design on the Gadget SDK, the subscription and history endpoints, the pairing and token details, the partial Go reimplementation, and the author&#x27;s own measurements of 195.2 milliseconds median acceptance and 10.4 milliseconds to save, plus the Hooks and Tailscale comparison figures.</li>
+            <li>Meta, public Gadget SDK repository, github.com/meta/muse-gadget-sdk, as linked and described in the Zenn article, December 2026. Basis for: the existence of a public external device protocol surface, as cited by the article. This post did not independently audit the repository&#x27;s contents.</li>
+            <li>Meta, &quot;Muse Spark - Meta Model API,&quot; dev.meta.ai/docs/muse-spark, no date relied on from the page, read firsthand on December 30, 2026. Basis for: the description of Muse Spark as Meta&#x27;s model for agentic and coding work at scale, the model identifiers muse-spark-1.3, muse-spark-1.2, and muse-spark-1.1, the 1,048,576 token context, the listed endpoints, and the absence of the word bidirectional from that page&#x27;s text.</li>
+            <li>DuckDuckGo searches run on December 30, 2026, United States, English, Past Month setting as shown: meta.com scoped, ai.meta.com scoped, dev.meta.ai scoped, Muse Spark with bidirectional architecture, and docs.muse.ai with bidirectional. Basis for: the negative finding that no Meta primary or developer page in the returned sets used bidirectional in a title or snippet, and that the ai.meta.com scoped search returned no results.</li>
+            <li>Muse Explained demand log, December 28, 2026 sweeps, including the 17:06 CST sweep. Basis for: the Zenn item&#x27;s sweep timestamp of 2026-12-29T07:29:44.766+09:00, converted to 16:29 CST December 28, its classification as technical only and not about freee or connectors, and the instruction to keep this record separate from ideas 271, 321, and 332.</li>
+            <li>Muse Explained, editorial plan for December 30, 2026, post ideas queue idea 330, and the baseline research report dated September 24, 2026 at ~/workspace/research_notes/muse-top-50-questions-20260924-1958/report.md. Basis for: the assignment and the name separation from the Muse model and Spark records. The baseline report contains no bidirectional architecture material, so no architecture claim in this post rests on it.</li>
+          </ul>
+
+          <nav class="pager" aria-label="Page navigation">
+            <a href="../german-consumer-body-warned-meta-muse-terms/">&#8592; A German Consumer Body Formally Warned Meta Over Muse&#x27;s Terms: What Did It Object To?</a>
+            <a class="next" href="../">The Guide &#8594;</a>
+          </nav>
+        </article>
+<section class="comments-section" style="max-width:44rem;margin:2.5rem auto;padding:0 1rem;">
+<h2>Comments</h2>
+<script async src="https://cdn.fastcomments.com/js/embed-v2-async.min.js"></script>
+<div id="fastcomments-widget"></div>
+<script>
+window.fcConfigs = [{
+    "tenantId": "GfnpP225c2I2"
+}];
+</script>
+</section>
+      </div>
+    </section>
+
+<section class="section signup-band slim" aria-labelledby="signup-title">
+      <div class="wrap signup-grid">
+        <div>
+          <h2 id="signup-title">Get the field notes.</h2>
+          <p>New guides and teardowns, sent when there’s something worth sharing. No spam.</p>
+        </div>
+        <form class="signup-form" id="signup-form" novalidate>
+          <label class="sr-only" for="email">Email address</label>
+          <div class="field-row">
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="form-note form-status" />
+            <button type="submit">Check my email</button>
+          </div>
+          <p class="form-note" id="form-note">Signup preview only — email delivery opens at launch.</p>
+          <p class="form-status" id="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <p class="disclaimer">Muse Explained is an independent publication. It is not affiliated with, endorsed by, or sponsored by Meta Platforms, Inc. ‘Muse’ is a trademark of Meta Platforms, Inc.</p>
+        <div class="footer-links"><a href="../../">Home</a><a href="../">The Guide</a><a href="../../#about">About</a></div>
+      </div>
+      <p class="copyright">&copy; 2026 Muse Explained</p>
+    </div>
+  </footer>
+  <script>
+    const form = document.getElementById('signup-form');
+    const email = document.getElementById('email');
+    const status = document.getElementById('form-status');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!email.checkValidity()) {
+        status.textContent = 'Enter a valid email address.';
+        email.focus();
+        return;
+      }
+      status.textContent = 'Email looks good. Signup opens when the first issue launches.';
+    });
+  </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a9f51b72e2e74d26a96ec4c925913152"}'></script><!-- End Cloudflare Web Analytics --></body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
